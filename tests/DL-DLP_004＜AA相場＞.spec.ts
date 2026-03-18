@@ -229,6 +229,7 @@ page.once('dialog', async dialog => {
 });
   // await page.getByRole('link', { name: '削除' }).first().click();
 await page.getByRole('link', { name: '削除' }).first().click();
+await page.waitForTimeout(3000);
 await page.locator('#favorite').getByRole('link', { name: 'お気に入り' }).click();
 await expect(page.getByRole('cell', { name: 'トヨタ' }).nth(1)).toBeVisible();
 await expect(page.getByRole('cell', { name: 'アクア' }).nth(1)).toBeVisible();
@@ -335,6 +336,7 @@ await page.waitForTimeout(3000);
   await page.getByText('上記条件から検索 該当件数').click();
  await page.waitForTimeout(3000);
 
+ /*ソートで実施の為スキップ
 const targetTextprice1 = (await page.locator('#t_result_area > tbody > tr:nth-child(1) > td.col_price_num > b').first().textContent())?.trim();  
   console.log('ソート前、取得した１件目の金額の値の中身は:', targetTextprice1);
 //金額でソート（昇順）
@@ -446,7 +448,9 @@ const targetTextMc3 = (await page.locator('#t_result_area > tbody > tr:nth-child
 // ▼▼▼ ここに追加：値が一致していることを確認する ▼▼▼
   expect(targetTextMc1).toBe(targetTextMc3);
 
-//検索結果のページング
+  ソートで実施の為スキップ  */
+
+  //検索結果のページング
 await page.getByRole('link', { name: '次へ>>' }).click();
 await expect(page.getByText('件中 51 - 100件')).toBeVisible();
 await page.getByRole('link', { name: '<<前へ' }).click();
@@ -457,7 +461,12 @@ await page.getByRole('link', { name: '1', exact: true }).click();
 await expect(page.getByText('件中 1 - 50件')).toBeVisible();
 await page.getByRole('link', { name: '次のページを続けて表示する' }).click();
 await expect(page.getByText('件中 51 - 100件')).toBeVisible();
-await page.getByRole('link', { name: '1', exact: true }).click();
+//await page.getByRole('link', { name: '1', exact: true }).click();
+// 1. セレクタを指定して要素を特定
+const targetBtn = page.locator('#btnarea > tbody > tr > td:nth-child(1) > ul > li:nth-child(2)');
+// 2. ページャー1をクリック実行
+await targetBtn.click();
+console.log('✅ ページャー1をクリックしました！');
 await expect(page.getByText('件中 1 - 50件')).toBeVisible();
 
 //カスタマイズの確認　画像表示βにするため表示数を２つ非表示する
