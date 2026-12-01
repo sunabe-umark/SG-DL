@@ -3,7 +3,7 @@ import { test, expect } from './custom-test';
 //import { test, expect } from '@playwright/test';
 //SGプレイス版　回帰テスト＞商談設定
 
-test('SGリプレイス版＞商談設定＞反映先設定モーダル', async ({ page }) => {
+test('SGリプレイス版＞商談設定＞下取価格設定＞基本設定＞反映先設定モーダル', async ({ page }) => {
 // ▼ この行を追加（テストの制限時間を120秒に変更）
   test.setTimeout(150000);
 
