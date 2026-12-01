@@ -144,6 +144,15 @@ const takeScreenshot = async (
     const safeDesc = desc.replace(/[\\/:*?"<>|]/g, '').substring(0, 150);
     const fileName = `${String(counter.val).padStart(3, '0')}-${actionProp}__${safeDesc}`;
 
+    // 🌟 追加1：渡ってきたものがLocatorなら本物のPageを取り出し、そうじゃなければそのまま使う魔法！
+    const realPage = (typeof page.page === 'function') ? page.page() : page;
+
+    // 🌟 追加2：本物のPageが「すでに閉じられているか」を安全に確認して、閉じていればスキップ！
+    if (realPage && typeof realPage.isClosed === 'function' && realPage.isClosed()) {
+    // console.log('💡 画面が閉じられているためスクショをスキップします');
+    return; // ここで処理を強制終了してエラーを防ぐ！
+    }
+
     if (page.screenshot) {
       // ★ここが軽量化のポイント！
       const buffer = await page.screenshot({ 

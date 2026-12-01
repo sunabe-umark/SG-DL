@@ -1,79 +1,87 @@
-// playwright.config.ts の基本コード
 import { defineConfig, devices } from '@playwright/test';
 import path from 'path';
-/*
-// 1. レポート用のタイムスタンプを作成 (MDレポーターと合わせる)
-const now = new Date();
-const timestamp = now.getFullYear() +
-  String(now.getMonth() + 1).padStart(2, '0') +
-  String(now.getDate()).padStart(2, '0') + '-' +
-  String(now.getHours()).padStart(2, '0') +
-  String(now.getMinutes()).padStart(2, '0') +
-  String(now.getSeconds()).padStart(2, '0');
-*/
-// 2. 出力ディレクトリの定義
-/*
-// 1. 共通のタイムスタンプ付きフォルダ名を生成  
+
+// ★ プロジェクト（DLP または SG）を強力に自動判別する関数
+function resolveActiveProject(): 'DLP' | 'SG' | null {
+  const args = process.argv.join(' ');
+
+  // 1. --project 引数から判定 (--project=DLP, --project DLP)
+  const projectMatch = args.match(/--project[=\s]([^\s]+)/);
+  if (projectMatch) {
+    const p = projectMatch[1].toUpperCase();
+    if (p.includes('DLP')) return 'DLP';
+    if (p.includes('SG')) return 'SG';
+  }
+
+  // 2. 実行対象のテストファイルパスから判定（VS Codeでの個別実行時など）
+  if (args.includes('tests/DLP') || args.includes('tests\\DLP')) return 'DLP';
+  if (args.includes('tests/SG') || args.includes('tests\\SG')) return 'SG';
+
+  // 3. 環境変数からの判定
+  if (process.env.TEST_PROJECT) {
+    const envP = process.env.TEST_PROJECT.toUpperCase();
+    if (envP.includes('DLP')) return 'DLP';
+    if (envP.includes('SG')) return 'SG';
+  }
+
+  return null;
+}
+
+const activeProject = resolveActiveProject();
+
+// タイムスタンプ生成
 const now = new Date();
 const timestamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}`;
-const reportFolder = path.join('test-reports', `run-${timestamp}`);
-const reportBaseDir = path.join(process.cwd(), 'test-reports', `run-${timestamp}`);
-*/
-//↑空のフォルダが出るためコメントアウト↓のスクリプトを追加
 
-const now = new Date();
-const timestamp = `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(now.getHours()).padStart(2, '0')}${String(now.getMinutes()).padStart(2, '0')}${String(now.getSeconds()).padStart(2, '0')}`;
-const reportBaseDir = path.join(process.cwd(), 'test-reports', `run-${timestamp}`);
+// ★ ここで保存先を決定：
+// DLP実行時 → test-reports/DLP/latest/html-report
+// SG実行時  → test-reports/SG/latest/html-report
+// 判別不能時 → test-reports/latest/html-report
+const htmlReportDir = activeProject
+  ? path.join(process.cwd(), 'test-reports', activeProject, 'latest', 'html-report')
+  : path.join(process.cwd(), 'test-reports', 'latest', 'html-report');
 
-// 2. 環境変数にセット（これでレポーター側から読み取れるようになる）
-process.env.MY_REPORT_DIR = reportBaseDir;
+// 環境変数をセット（my-md-reporter.ts と同期）
+process.env.TEST_TIMESTAMP = timestamp;
+process.env.ACTIVE_PROJECT = activeProject || '';
 
 export default defineConfig({
-  testDir: './tests', // テストファイルの場所（必要なら変更）
   fullyParallel: true,
-  //reporter: 'html',
-  //以下MD形式での保存のために追加
-    
+  timeout: 200 * 1000,
+
+  use: {
+    viewport: { width: 1280, height: 800 },
+    offline: false,
+    screenshot: 'on',
+    trace: 'on-first-retry',
+  },
+
   reporter: [
-    ['list'],                 // これを入れると、今まで通りコンソールにも結果が出ます
+    ['list'],
     ['html', { 
-      outputFolder: path.join(reportBaseDir , 'html-report'), // MDと同じフォルダ内の'html-report'に保存
+      // ★ DLP/SG ごとの latest/html-report に保存
+      outputFolder: htmlReportDir,
       open: 'never' 
     }],
-    ['./my-md-reporter.ts']    // my-md-reporter.tsファイルを指定
+    ['./my-md-reporter.ts']
   ],
-  
-  timeout: 200 * 1000, // 200秒にする
-  
-  use: {
-    // 画面サイズを指定（例: 幅1249, 高さ882）
-    // viewport: { width: 1249, height: 882 },
-　　viewport: { width: 1280, height: 800 },
-    offline: false,
-    /* レポートにスクリーンショットを含める設定 */
-    //screenshot: 'only-on-failure', // 'on' (常に), 'off' (なし), 'only-on-failure' (失敗時のみ)
-    // ★ここを 'on' に変更！
-    screenshot: 'on', // 成功・失敗に関わらず常にスクリーンショットを撮る
-    trace: 'on-first-retry',
-    /* ビデオも録画したい場合 */
-    //video: 'retain-on-failure', // 失敗した時だけ動画を残す
-  },
-  
+
+  /* test-results の保存先もプロジェクト別に分割 */
   projects: [
     {
-      name: 'chromium',
+      name: 'DLP',
+      testDir: './tests/DLP',
+      outputDir: path.join('test-results', 'DLP'),
       use: { ...devices['Desktop Chrome'] },
     },
-
-// ==========================================
-    // 🌟 ここから追加：Microsoft Edge 用の設定！
-    // ==========================================
     {
-      name: 'Microsoft Edge',
-      use: {
-        ...devices['Desktop Edge'],
-        channel: 'msedge', // 🌟 超重要：パソコンに入っている本物のEdgeを使うという魔法の呪文！
-      },
+      name: 'SG',
+      testDir: './tests/SG',
+      outputDir: path.join('test-results', 'SG'),
+      use: { ...devices['Desktop Chrome'] },
     },
   ],
 });
+
+
+
