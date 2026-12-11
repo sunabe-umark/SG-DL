@@ -18,7 +18,6 @@ test('ログイン@console', async ({ page }, testInfo) => {
    //5秒まつ
   await page.waitForTimeout(3000);
 
-
  //■シナリオ０　基準設定値（乗用車）を取得する
   console.log('■シナリオT-17-0＞買取下取粗利設定値を0％、減額幅【1～9999999999】設定（粗利設定0円）を取得します');
  //SG、本部権限でログインする
@@ -73,7 +72,6 @@ await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額�
 console.log('・買取下取粗利設定値＞国産乗用車を0％、減額幅【1～9999999999】設定で登録');
 console.log('・買取下取粗利設定値＞国産商用車を0％、減額幅【1～9999999999】設定で登録');
 console.log('・買取下取粗利設定値＞輸入車を0％、減額幅【1～9999999999】設定で登録');
-
 
 //メーカー別買取下取粗利設定を登録
 
@@ -1397,7 +1395,6 @@ await page.getByRole('link', { name: 'ログアウト' }).click();
  console.log('・店長権限（グループ）アカウント（106110002）をログアウトしました！');
 
 
-
 //■シナリオ２　走行加減算値「100%」＞（乗用車）基準値+5000km
   console.log('・■シナリオT-017-2＞買取下取粗利設定値を25％、減額幅：50000～300000円設定で登録');
   //SG、店長権限（グループ）でログインする
@@ -1434,28 +1431,6 @@ await page.getByText('グループB').click();
 //下取価格設定買取下取粗利設定値を25％、減額幅：50000～300000円設定（粗利設定0円）-------------------->
 await page.getByRole('link', { name: '買取下取粗利設定' }).click();
 await expect(page.getByRole('heading', { name: '買取下取粗利設定' })).toBeVisible();
-
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').fill('10');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').press('Tab');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').fill('50000');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').fill('300000');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').fill('10');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').press('Tab');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').fill('50000');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').fill('300000');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').fill('10');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').press('Tab');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').fill('50000');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').fill('300000');
-
-console.log('・買取下取粗利設定値＞国産乗用車を10％、減額幅【50000～300000】設定で登録');
-console.log('・買取下取粗利設定値＞国産商用車を10％、減額幅【50000～300000】設定で登録');
-console.log('・買取下取粗利設定値＞輸入車を10％、減額幅【50000～300000】設定で登録');
 
 //メーカー別買取下取粗利設定を登録
 await page.getByRole('link', { name: '国産乗用メーカー' }).click();
@@ -1498,7 +1473,7 @@ await page.getByRole('link', { name: 'ログアウト' }).click();
 
 
 //■シナリオ３　走行加減算値「200%」＞（乗用車）基準値+5000km
-  console.log('・■シナリオT-017-3＞買取下取粗利設定値を50％、減額幅：50000～300000円設定で登録');
+  console.log('・■シナリオT-017-3＞買取下取粗利設定値を50％、減額幅：500000～1000000円設定で登録');
   //SG、店長権限（グループ）権限でログインする
  await page.getByRole('textbox', { name: 'スタッフID' }).click();
  await page.getByRole('textbox', { name: 'スタッフID' }).fill('106110002');
@@ -1535,55 +1510,6 @@ await page.getByText('テストチーム自動テスト店舗B1').click();
 await page.getByRole('link', { name: '買取下取粗利設定' }).click();
 await expect(page.getByRole('heading', { name: '買取下取粗利設定' })).toBeVisible();
 
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').fill('10');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').press('Tab');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').fill('50000');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').fill('300000');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').fill('10');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').press('Tab');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').fill('50000');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').fill('300000');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').fill('10');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').press('Tab');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').fill('50000');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').fill('300000');
-
-console.log('・買取下取粗利設定値＞国産乗用車を10％、減額幅【50000～300000】設定で登録');
-console.log('・買取下取粗利設定値＞国産商用車を10％、減額幅【50000～300000】設定で登録');
-console.log('・買取下取粗利設定値＞輸入車を10％、減額幅【50000～300000】設定で登録');
-
-//メーカー別買取下取粗利設定を登録
-await page.getByRole('link', { name: '国産乗用メーカー' }).click();
-await page.getByRole('textbox', { name: '100' }).nth(4).click();
-await page.getByRole('textbox', { name: '100' }).nth(4).fill('25');
-await page.getByRole('textbox', { name: '100' }).nth(4).press('Tab');
-await page.locator('#dpc1 > dd > .-w80.dpcMinimumMargin').fill('50000');
-await page.locator('#dpc1 > dd > .-w80.dpcMinimumMargin').press('Tab');
-await page.locator('#dpc1 > dd > .-w80.dpcMaximumMargin').fill('300000');
-await page.getByRole('link', { name: '国産商用メーカー' }).click();
-await page.getByRole('textbox', { name: '100' }).nth(4).click();
-await page.getByRole('textbox', { name: '100' }).nth(4).fill('25');
-await page.getByRole('textbox', { name: '100' }).nth(4).press('Tab');
-await page.locator('#dcc1 > dd > .-w80.dccMinimumMargin').fill('50000');
-await page.locator('#dcc1 > dd > .-w80.dccMinimumMargin').press('Tab');
-await page.locator('#dcc1 > dd > .-w80.dccMaximumMargin').fill('300000');
-await page.getByRole('link', { name: '輸入車メーカー' }).click();
-await page.locator('#ic8 > dd > .-w60').click();
-await page.locator('#ic8 > dd > .-w60').fill('25');
-await page.locator('#ic8 > dd > .-w60').press('Tab');
-await page.locator('#ic8 > dd > .-w80.icMinimumMargin').fill('50000');
-await page.locator('#ic8 > dd > .-w80.icMinimumMargin').press('Tab');
-await page.locator('#ic8 > dd > .-w80.icMaximumMargin').fill('300000');
-
-console.log('・買取下取粗利設定値＞国産乗用車＞メーカー（トヨタ）を25％、減額幅【50000～300000】設定で登録');
-console.log('・買取下取粗利設定値＞国産商用車＞メーカー（日野）を25％、減額幅【50000～300000】設定で登録');
-console.log('・買取下取粗利設定値＞輸入車＞メーカー（アウディ）を25％、減額幅【50000～300000】設定で登録');
-
 //メーカー＞車種別＞買取下取粗利設定を登録
 await page.getByRole('link', { name: '国産乗用メーカー' }).click();
 await page.getByRole('button', { name: '車種別設定' }).nth(1).click();
@@ -1601,9 +1527,9 @@ await page.locator('#carList').selectOption('10101073');
 await page.locator('#modalMargin').click();
 await page.locator('#modalMargin').fill('50');
 await page.locator('#modalMargin').press('Tab');
-await page.locator('#modalminimumMargin').fill('50000');
+await page.locator('#modalminimumMargin').fill('500000');
 await page.locator('#modalminimumMargin').press('Tab');
-await page.locator('#modalmaximumMargin').fill('300000');
+await page.locator('#modalmaximumMargin').fill('1000000');
 // モーダル内の登録ボタンを押下後、ダイアログの「OK」を押下する
 page.once('dialog', async dialog => {
   console.log(`Dialog message: ${dialog.message()}`);
@@ -1611,7 +1537,7 @@ page.once('dialog', async dialog => {
 });
 await page.getByRole('button', { name: '登録', exact: true }).click();
 await page.locator('.close').click();
-console.log('・買取下取粗利設定値＞国産乗用車＞メーカー＞車種別（アクア）を50％、減額幅【50000～300000】設定で登録');
+console.log('・買取下取粗利設定値＞国産乗用車＞メーカー＞車種別（アクア）を50％、減額幅【500000～1000000】設定で登録');
 
 await page.getByRole('link', { name: '国産商用メーカー' }).click();
 await page.getByRole('button', { name: '車種別設定' }).nth(1).click();
@@ -1629,9 +1555,9 @@ await page.locator('#carList').selectOption('10157123');
 await page.locator('#modalMargin').click();
 await page.locator('#modalMargin').fill('50');
 await page.locator('#modalMargin').press('Tab');
-await page.locator('#modalminimumMargin').fill('50000');
+await page.locator('#modalminimumMargin').fill('500000');
 await page.locator('#modalminimumMargin').press('Tab');
-await page.locator('#modalmaximumMargin').fill('300000');
+await page.locator('#modalmaximumMargin').fill('1000000');
 // モーダル内の登録ボタンを押下後、ダイアログの「OK」を押下する
 page.once('dialog', async dialog => {
   console.log(`Dialog message: ${dialog.message()}`);
@@ -1639,7 +1565,7 @@ page.once('dialog', async dialog => {
 });
 await page.getByRole('button', { name: '登録', exact: true }).click();
 await page.locator('.close').click();
-console.log('・買取下取粗利設定値＞国産商用車＞メーカー＞車種別（ＮＶ２００）を50％、減額幅【50000～300000】設定で登録');
+console.log('・買取下取粗利設定値＞国産商用車＞メーカー＞車種別（ＮＶ２００）を50％、減額幅【500000～1000000】設定で登録');
 
 await page.getByRole('link', { name: '輸入車メーカー' }).click();
 await page.locator('#ic8 > dd > .c-dl-button > .c-dl-button__text').click(); //車種：アウディ
@@ -1657,9 +1583,9 @@ await page.locator('#carList').selectOption('20101501');
 await page.locator('#modalMargin').click();
 await page.locator('#modalMargin').fill('50');
 await page.locator('#modalMargin').press('Tab');
-await page.locator('#modalminimumMargin').fill('50000');
+await page.locator('#modalminimumMargin').fill('500000');
 await page.locator('#modalminimumMargin').press('Tab');
-await page.locator('#modalmaximumMargin').fill('300000');
+await page.locator('#modalmaximumMargin').fill('1000000');
 
 // モーダル内の登録ボタンを押下後、ダイアログの「OK」を押下する
 page.once('dialog', async dialog => {
@@ -1668,14 +1594,14 @@ page.once('dialog', async dialog => {
 });
 await page.getByRole('button', { name: '登録', exact: true }).click();
 await page.locator('.close').click();
-console.log('・買取下取粗利設定値＞輸入車＞メーカー＞車種別（アウディ）を50％、減額幅【50000～300000】設定で登録');
+console.log('・買取下取粗利設定値＞輸入車＞メーカー＞車種別（アウディ）を50％、減額幅【500000～1000000】設定で登録');
 
 await page.getByRole('link', { name: 'ログアウト' }).click();
  console.log('・店長権限（グループ）アカウント（106110002）をログアウトしました！');
 
 
 //■シナリオ４　走行加減算値「0%」＞（乗用車）基準値+5000km
-  console.log('・■シナリオT-017-4＞買取下取粗利設定値を75％、減額幅：50000～300000円設定で登録');
+  console.log('・■シナリオT-017-4＞買取下取粗利設定値を75％、減額幅：500000～1000000円設定で登録');
   //SG、店長権限（店舗B3）でログインする
  await page.getByRole('textbox', { name: 'スタッフID' }).click();
  await page.getByRole('textbox', { name: 'スタッフID' }).fill('106110003');
@@ -1706,55 +1632,6 @@ await expect(page.getByText('テストチーム自動テスト店舗B3')).toBeVi
 await page.getByRole('link', { name: '買取下取粗利設定' }).click();
 await expect(page.getByRole('heading', { name: '買取下取粗利設定' })).toBeVisible();
 
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').fill('10');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').press('Tab');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').fill('50000');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').fill('300000');
-await page.locator('dl').filter({ hasText: '国産乗用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').fill('10');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').press('Tab');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').fill('50000');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').fill('300000');
-await page.locator('dl').filter({ hasText: '国産商用車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').fill('10');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).getByPlaceholder('100').press('Tab');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').fill('50000');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].minimumMargin"]').press('Tab');
-await page.locator('dl').filter({ hasText: '輸入車 マージン率 % 減額値幅 〜 円' }).locator('input[name="carTypeSettingList[0].maximumMargin"]').fill('300000');
-
-console.log('・買取下取粗利設定値＞国産乗用車を10％、減額幅【50000～300000】設定で登録');
-console.log('・買取下取粗利設定値＞国産商用車を10％、減額幅【50000～300000】設定で登録');
-console.log('・買取下取粗利設定値＞輸入車を10％、減額幅【50000～300000】設定で登録');
-
-//メーカー別買取下取粗利設定を登録
-await page.getByRole('link', { name: '国産乗用メーカー' }).click();
-await page.getByRole('textbox', { name: '100' }).nth(4).click();
-await page.getByRole('textbox', { name: '100' }).nth(4).fill('25');
-await page.getByRole('textbox', { name: '100' }).nth(4).press('Tab');
-await page.locator('#dpc1 > dd > .-w80.dpcMinimumMargin').fill('50000');
-await page.locator('#dpc1 > dd > .-w80.dpcMinimumMargin').press('Tab');
-await page.locator('#dpc1 > dd > .-w80.dpcMaximumMargin').fill('300000');
-await page.getByRole('link', { name: '国産商用メーカー' }).click();
-await page.getByRole('textbox', { name: '100' }).nth(4).click();
-await page.getByRole('textbox', { name: '100' }).nth(4).fill('25');
-await page.getByRole('textbox', { name: '100' }).nth(4).press('Tab');
-await page.locator('#dcc1 > dd > .-w80.dccMinimumMargin').fill('50000');
-await page.locator('#dcc1 > dd > .-w80.dccMinimumMargin').press('Tab');
-await page.locator('#dcc1 > dd > .-w80.dccMaximumMargin').fill('300000');
-await page.getByRole('link', { name: '輸入車メーカー' }).click();
-await page.locator('#ic8 > dd > .-w60').click();
-await page.locator('#ic8 > dd > .-w60').fill('25');
-await page.locator('#ic8 > dd > .-w60').press('Tab');
-await page.locator('#ic8 > dd > .-w80.icMinimumMargin').fill('50000');
-await page.locator('#ic8 > dd > .-w80.icMinimumMargin').press('Tab');
-await page.locator('#ic8 > dd > .-w80.icMaximumMargin').fill('300000');
-
-console.log('・買取下取粗利設定値＞国産乗用車＞メーカー（トヨタ）を25％、減額幅【50000～300000】設定で登録');
-console.log('・買取下取粗利設定値＞国産商用車＞メーカー（日野）を25％、減額幅【50000～300000】設定で登録');
-console.log('・買取下取粗利設定値＞輸入車＞メーカー（アウディ）を25％、減額幅【50000～300000】設定で登録');
-
 //メーカー＞車種別＞買取下取粗利設定を登録
 await page.getByRole('link', { name: '国産乗用メーカー' }).click();
 await page.getByRole('button', { name: '車種別設定' }).nth(1).click();
@@ -1772,9 +1649,9 @@ await page.locator('#carList').selectOption('10101073');
 await page.locator('#modalMargin').click();
 await page.locator('#modalMargin').fill('50');
 await page.locator('#modalMargin').press('Tab');
-await page.locator('#modalminimumMargin').fill('50000');
+await page.locator('#modalminimumMargin').fill('500000');
 await page.locator('#modalminimumMargin').press('Tab');
-await page.locator('#modalmaximumMargin').fill('300000');
+await page.locator('#modalmaximumMargin').fill('1000000');
 // モーダル内の登録ボタンを押下後、ダイアログの「OK」を押下する
 page.once('dialog', async dialog => {
   console.log(`Dialog message: ${dialog.message()}`);
@@ -1782,7 +1659,7 @@ page.once('dialog', async dialog => {
 });
 await page.getByRole('button', { name: '登録', exact: true }).click();
 await page.locator('.close').click();
-console.log('・買取下取粗利設定値＞国産乗用車＞メーカー＞車種別（アクア）を50％、減額幅【50000～300000】設定で登録');
+console.log('・買取下取粗利設定値＞国産乗用車＞メーカー＞車種別（アクア）を50％、減額幅【500000～1000000】設定で登録');
 
 await page.getByRole('link', { name: '国産商用メーカー' }).click();
 await page.getByRole('button', { name: '車種別設定' }).nth(1).click();
@@ -1800,9 +1677,9 @@ await page.locator('#carList').selectOption('10157123');
 await page.locator('#modalMargin').click();
 await page.locator('#modalMargin').fill('50');
 await page.locator('#modalMargin').press('Tab');
-await page.locator('#modalminimumMargin').fill('50000');
+await page.locator('#modalminimumMargin').fill('500000');
 await page.locator('#modalminimumMargin').press('Tab');
-await page.locator('#modalmaximumMargin').fill('300000');
+await page.locator('#modalmaximumMargin').fill('1000000');
 // モーダル内の登録ボタンを押下後、ダイアログの「OK」を押下する
 page.once('dialog', async dialog => {
   console.log(`Dialog message: ${dialog.message()}`);
@@ -1810,7 +1687,7 @@ page.once('dialog', async dialog => {
 });
 await page.getByRole('button', { name: '登録', exact: true }).click();
 await page.locator('.close').click();
-console.log('・買取下取粗利設定値＞国産商用車＞メーカー＞車種別（ＮＶ２００）を50％、減額幅【50000～300000】設定で登録');
+console.log('・買取下取粗利設定値＞国産商用車＞メーカー＞車種別（ＮＶ２００）を50％、減額幅【500000～1000000】設定で登録');
 
 await page.getByRole('link', { name: '輸入車メーカー' }).click();
 await page.locator('#ic8 > dd > .c-dl-button > .c-dl-button__text').click(); //車種：アウディ
@@ -1828,9 +1705,9 @@ await page.locator('#carList').selectOption('20101501');
 await page.locator('#modalMargin').click();
 await page.locator('#modalMargin').fill('50');
 await page.locator('#modalMargin').press('Tab');
-await page.locator('#modalminimumMargin').fill('50000');
+await page.locator('#modalminimumMargin').fill('500000');
 await page.locator('#modalminimumMargin').press('Tab');
-await page.locator('#modalmaximumMargin').fill('300000');
+await page.locator('#modalmaximumMargin').fill('1000000');
 
 // モーダル内の登録ボタンを押下後、ダイアログの「OK」を押下する
 page.once('dialog', async dialog => {
@@ -1839,7 +1716,7 @@ page.once('dialog', async dialog => {
 });
 await page.getByRole('button', { name: '登録', exact: true }).click();
 await page.locator('.close').click();
-console.log('・買取下取粗利設定値＞輸入車＞メーカー＞車種別（アウディ）を50％、減額幅【50000～300000】設定で登録');
+console.log('・買取下取粗利設定値＞輸入車＞メーカー＞車種別（アウディ）を50％、減額幅【500000～1000000】設定で登録');
 
 //メーカー＞車種別＞年式2023＞買取下取粗利設定を登録
 await page.getByRole('link', { name: '国産乗用メーカー' }).click();
@@ -1849,9 +1726,9 @@ await page.locator('#yearList').selectOption('2023');
 await page.locator('#modalMargin').click();
 await page.locator('#modalMargin').fill('75');
 await page.locator('#modalMargin').press('Tab');
-await page.locator('#modalminimumMargin').fill('50000');
+await page.locator('#modalminimumMargin').fill('500000');
 await page.locator('#modalminimumMargin').press('Tab');
-await page.locator('#modalmaximumMargin').fill('300000');
+await page.locator('#modalmaximumMargin').fill('1000000');
 // モーダル内の登録ボタンを押下後、ダイアログの「OK」を押下する
 page.once('dialog', async dialog => {
   console.log(`Dialog message: ${dialog.message()}`);
@@ -1860,17 +1737,18 @@ page.once('dialog', async dialog => {
 
 await page.getByRole('button', { name: '登録', exact: true }).click();
 await page.locator('.close').click();
-console.log('・買取下取粗利設定値＞国産乗用車＞メーカー＞車種＞年式別（アクア、2023年式）を75％、減額幅【50000～300000】設定で登録');
+console.log('・買取下取粗利設定値＞国産乗用車＞メーカー＞車種＞年式別（アクア、2023年式）を75％、減額幅【500000～1000000】設定で登録');
 
 await page.getByRole('link', { name: '国産商用メーカー' }).click();
 await page.getByRole('button', { name: '車種別設定' }).nth(1).click();
 await page.locator('#carList').selectOption('10157123');
+await page.locator('#yearList').selectOption('2023');
 await page.locator('#modalMargin').click();
 await page.locator('#modalMargin').fill('75');
 await page.locator('#modalMargin').press('Tab');
-await page.locator('#modalminimumMargin').fill('50000');
+await page.locator('#modalminimumMargin').fill('500000');
 await page.locator('#modalminimumMargin').press('Tab');
-await page.locator('#modalmaximumMargin').fill('300000');
+await page.locator('#modalmaximumMargin').fill('1000000');
 // モーダル内の登録ボタンを押下後、ダイアログの「OK」を押下する
 page.once('dialog', async dialog => {
   console.log(`Dialog message: ${dialog.message()}`);
@@ -1878,7 +1756,7 @@ page.once('dialog', async dialog => {
 });
 await page.getByRole('button', { name: '登録', exact: true }).click();
 await page.locator('.close').click();
-console.log('・買取下取粗利設定値＞国産商用車＞メーカー＞車種＞年式別（ＮＶ２００、2023年式）を75％、減額幅【50000～300000】設定で登録');
+console.log('・買取下取粗利設定値＞国産商用車＞メーカー＞車種＞年式別（ＮＶ２００、2023年式）を75％、減額幅【500000～1000000】設定で登録');
 
 await page.getByRole('link', { name: '輸入車メーカー' }).click();
 await page.locator('#ic8 > dd > .c-dl-button > .c-dl-button__text').click();
@@ -1887,9 +1765,9 @@ await page.locator('#yearList').selectOption('2023');
 await page.locator('#modalMargin').click();
 await page.locator('#modalMargin').fill('75');
 await page.locator('#modalMargin').press('Tab');
-await page.locator('#modalminimumMargin').fill('50000');
+await page.locator('#modalminimumMargin').fill('500000');
 await page.locator('#modalminimumMargin').press('Tab');
-await page.locator('#modalmaximumMargin').fill('300000');
+await page.locator('#modalmaximumMargin').fill('1000000');
 // モーダル内の登録ボタンを押下後、ダイアログの「OK」を押下する
 page.once('dialog', async dialog => {
   console.log(`Dialog message: ${dialog.message()}`);
@@ -1897,11 +1775,10 @@ page.once('dialog', async dialog => {
 });
 await page.getByRole('button', { name: '登録', exact: true }).click();
 await page.locator('.close').click();
-console.log('・買取下取粗利設定値＞輸入車＞メーカー＞車種＞年式別（アウディ、2023年式）を75％、減額幅【50000～300000】設定で登録');
+console.log('・買取下取粗利設定値＞輸入車＞メーカー＞車種＞年式別（アウディ、2023年式）を75％、減額幅【500000～1000000】設定で登録');
 
 await page.getByRole('link', { name: 'ログアウト' }).click();
  console.log('・店長権限（店舗B3）アカウント（106110003）をログアウトしました！');
-
 
  //■シナリオ１
 
@@ -2757,7 +2634,7 @@ await page.getByRole('link', { name: 'ログアウト' }).click();
 
 
 //■シナリオ３　走行加減算値「200%」＞（乗用車）基準値+5000km
-  console.log('・■シナリオT-017-3＞買取下取粗利設定値を50％、減額幅：50000～300000円設定で登録');
+  console.log('・■シナリオT-017-3＞買取下取粗利設定値を50％、減額幅：500,000～1,000,000円設定で登録');
   //SG、店長権限（グループ）権限でログインする
  await page.getByRole('textbox', { name: 'スタッフID' }).click();
  await page.getByRole('textbox', { name: 'スタッフID' }).fill('106110002');
@@ -2873,12 +2750,12 @@ rawRateDiff = Math.round((kijun * 0.50) / 1000) * 1000;
 expectedDiff = rawRateDiff;
 limitType = '範囲内（50%そのまま）';
 
-if (rawRateDiff > 300000) {
-  expectedDiff = 300000;
-  limitType = '上限超過（最大300,000円引き適用）';
-} else if (rawRateDiff < 50000) {
-  expectedDiff = 50000;
-  limitType = '下限未満（最小50,000円引き適用）';
+if (rawRateDiff > 1000000) {
+  expectedDiff = 1000000;
+  limitType = '上限超過（最大1,000,000円引き適用）';
+} else if (rawRateDiff < 500000) {
+  expectedDiff = 500000;
+  limitType = '下限未満（最小500,000円引き適用）';
 }
 
 // 期待される下取価格（基準値 - 適用される差額）
@@ -3019,12 +2896,12 @@ rawRateDiff = Math.round((kijun * 0.50) / 1000) * 1000;
 expectedDiff = rawRateDiff;
 limitType = '範囲内（50%そのまま）';
 
-if (rawRateDiff > 300000) {
-  expectedDiff = 300000;
-  limitType = '上限超過（最大300,000円引き適用）';
-} else if (rawRateDiff < 50000) {
-  expectedDiff = 50000;
-  limitType = '下限未満（最小50,000円引き適用）';
+if (rawRateDiff > 1000000) {
+  expectedDiff = 1000000;
+  limitType = '上限超過（最大1,000,000円引き適用）';
+} else if (rawRateDiff < 500000) {
+  expectedDiff = 500000;
+  limitType = '下限未満（最小500,000円引き適用）';
 }
 
 // 期待される下取価格（基準値 - 適用される差額）
@@ -3164,12 +3041,12 @@ rawRateDiff = Math.round((kijun * 0.50) / 1000) * 1000;
 expectedDiff = rawRateDiff;
 limitType = '範囲内（50%そのまま）';
 
-if (rawRateDiff > 300000) {
-  expectedDiff = 300000;
-  limitType = '上限超過（最大300,000円引き適用）';
-} else if (rawRateDiff < 50000) {
-  expectedDiff = 50000;
-  limitType = '下限未満（最小50,000円引き適用）';
+if (rawRateDiff > 1000000) {
+  expectedDiff = 1000000;
+  limitType = '上限超過（最大1,000,000円引き適用）';
+} else if (rawRateDiff < 500000) {
+  expectedDiff = 500000;
+  limitType = '下限未満（最小500,000円引き適用）';
 }
 
 // 期待される下取価格（基準値 - 適用される差額）
@@ -3204,7 +3081,7 @@ await page.getByRole('link', { name: 'ログアウト' }).click();
 
 
 //■シナリオ４
-  console.log('・■シナリオT-017-4＞買取下取粗利設定値を75％、減額幅：50000～300000円設定で登録');
+  console.log('・■シナリオT-017-4＞買取下取粗利設定値を75％、減額幅：500,000～1,000,000円設定で登録');
   //SG、店長権限（店舗B3）でログインする
  await page.getByRole('textbox', { name: 'スタッフID' }).click();
  await page.getByRole('textbox', { name: 'スタッフID' }).fill('106110003');
@@ -3320,12 +3197,12 @@ rawRateDiff = Math.round((kijun * 0.75) / 1000) * 1000;
 expectedDiff = rawRateDiff;
 limitType = '範囲内（75%そのまま）';
 
-if (rawRateDiff > 300000) {
-  expectedDiff = 300000;
-  limitType = '上限超過（最大300,000円引き適用）';
-} else if (rawRateDiff < 50000) {
-  expectedDiff = 50000;
-  limitType = '下限未満（最小50,000円引き適用）';
+if (rawRateDiff > 1000000) {
+  expectedDiff = 1000000;
+  limitType = '上限超過（最大1,000,000円引き適用）';
+} else if (rawRateDiff < 500000) {
+  expectedDiff = 500000;
+  limitType = '下限未満（最小500,000円引き適用）';
 }
 
 // 期待される下取価格（基準値 - 適用される差額）
@@ -3467,12 +3344,12 @@ rawRateDiff = Math.round((kijun * 0.75) / 1000) * 1000;
 expectedDiff = rawRateDiff;
 limitType = '範囲内（75%そのまま）';
 
-if (rawRateDiff > 300000) {
-  expectedDiff = 300000;
-  limitType = '上限超過（最大300,000円引き適用）';
-} else if (rawRateDiff < 50000) {
-  expectedDiff = 50000;
-  limitType = '下限未満（最小50,000円引き適用）';
+if (rawRateDiff > 1000000) {
+  expectedDiff = 1000000;
+  limitType = '上限超過（最大1,000,000円引き適用）';
+} else if (rawRateDiff < 500000) {
+  expectedDiff = 500000;
+  limitType = '下限未満（最小500,000円引き適用）';
 }
 
 // 期待される下取価格（基準値 - 適用される差額）
@@ -3613,12 +3490,12 @@ rawRateDiff = Math.round((kijun * 0.75) / 1000) * 1000;
 expectedDiff = rawRateDiff;
 limitType = '範囲内（75%そのまま）';
 
-if (rawRateDiff > 300000) {
-  expectedDiff = 300000;
-  limitType = '上限超過（最大300,000円引き適用）';
-} else if (rawRateDiff < 50000) {
-  expectedDiff = 50000;
-  limitType = '下限未満（最小50,000円引き適用）';
+if (rawRateDiff > 1000000) {
+  expectedDiff = 1000000;
+  limitType = '上限超過（最大1,000,000円引き適用）';
+} else if (rawRateDiff < 500000) {
+  expectedDiff = 500000;
+  limitType = '下限未満（最小500,000円引き適用）';
 }
 
 // 期待される下取価格（基準値 - 適用される差額）
